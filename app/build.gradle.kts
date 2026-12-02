@@ -16,6 +16,60 @@ val localProperties = Properties().apply {
     }
 }
 
+// Versionado centralizado en version.properties (SemVer + versionCode determinístico).
+// Fórmula: MAJOR * 1_000_000 + MINOR * 10_000 + PATCH * 100 + build
+// (ej. 1.0.0 build 0 -> 1000000; garantiza crecimiento monótono por versión/build).
+val versionProps = Properties().apply {
+    val versionFile = rootProject.file("version.properties")
+    require(versionFile.exists()) { "Falta version.properties en la raíz del proyecto." }
+    versionFile.inputStream().use { load(it) }
+}
+val versionMajor = versionProps.getProperty("VERSION_MAJOR").trim().toInt()
+val versionMinor = versionProps.getProperty("VERSION_MINOR").trim().toInt()
+val versionPatch = versionProps.getProperty("VERSION_PATCH").trim().toInt()
+val versionBuild = versionProps.getProperty("VERSION_BUILD", "0").trim().toInt()
+require(versionMajor >= 0 && versionMinor in 0..99 && versionPatch in 0..99 && versionBuild in 0..99) {
+    "version.properties fuera de rango para la fórmula determinística de versionCode."
+}
+val appVersionName = "$versionMajor.$versionMinor.$versionPatch"
+val appVersionCode =
+    versionMajor * 1_000_000 + versionMinor * 10_000 + versionPatch * 100 + versionBuild
+
+val keystoreProperties = Properties().apply {
+    val keystoreFile = rootProject.file("keystore.properties")
+    if (keystoreFile.exists()) {
+        keystoreFile.inputStream().use { load(it) }
+    }
+}
+
+fun resolveReleaseSigning(): SigningConfigInputs? {
+    fun prop(fileKey: String, envKey: String): String? =
+        keystoreProperties.getProperty(fileKey)?.trim()?.takeIf { it.isNotEmpty() }
+            ?: providers.environmentVariable(envKey).orNull?.trim()?.takeIf { it.isNotEmpty() }
+
+    val rawStoreFile = prop("storeFile", "KEYSTORE_FILE") ?: return null
+    val storePassword = prop("storePassword", "KEYSTORE_STORE_PASSWORD") ?: return null
+    val keyAlias = prop("keyAlias", "KEYSTORE_KEY_ALIAS") ?: return null
+    val keyPassword = prop("keyPassword", "KEYSTORE_KEY_PASSWORD") ?: return null
+    val file = rootProject.file(rawStoreFile).takeIf { it.isFile } ?: File(rawStoreFile).takeIf { it.isFile }
+        ?: return null
+    return SigningConfigInputs(
+        storeFile = file,
+        storePassword = storePassword,
+        keyAlias = keyAlias,
+        keyPassword = keyPassword,
+    )
+}
+
+data class SigningConfigInputs(
+    val storeFile: File,
+    val storePassword: String,
+    val keyAlias: String,
+    val keyPassword: String,
+)
+
+val releaseSigningInputs = resolveReleaseSigning()
+
 /**
  * Clave de Google Maps. local.properties no se versiona, así que un `git worktree`
  * nuevo no la tiene y el APK sale con la clave vacía: todos los mapas de la app
@@ -66,8 +120,8 @@ android {
         applicationId = "com.cocido.oficios"
         minSdk = 27
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -77,6 +131,17 @@ android {
         // Firebase es opcional: false cuando google-services.json es stub o falta.
         buildConfigField("boolean", "FIREBASE_ENABLED", firebaseEnabled.toString())
         buildConfigField("boolean", "REGISTRATION_WIZARD_V2", "true")
+    }
+
+    signingConfigs {
+        if (releaseSigningInputs != null) {
+            create("release") {
+                storeFile = releaseSigningInputs.storeFile
+                storePassword = releaseSigningInputs.storePassword
+                keyAlias = releaseSigningInputs.keyAlias
+                keyPassword = releaseSigningInputs.keyPassword
+            }
+        }
     }
 
     flavorDimensions += "environment"
@@ -97,10 +162,21 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfig = signingConfigs.findByName("release")
+            ndk {
+                debugSymbolLevel = "SYMBOL_TABLE"
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+        // Variante local solo para QA con R8 real firmada con debug key e instalable junto a debug.
+        create("releaseQa") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            applicationIdSuffix = ".qa"
+            matchingFallbacks += listOf("release")
         }
     }
 

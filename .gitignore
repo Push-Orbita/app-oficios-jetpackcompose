@@ -32,6 +32,7 @@ local.properties
 # Keystore (never commit secrets)
 *.jks
 *.keystore
+keystore.properties
 
 # External native build
 .externalNativeBuild/

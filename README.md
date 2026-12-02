@@ -112,6 +112,14 @@ Abrir en Android Studio y ejecutar en emulador/dispositivo (minSdk 27). Seleccio
 
 El mapa del pedido lee `MAPS_API_KEY` desde `local.properties` (ese archivo no se versiona). Sin la clave, el detalle muestra la dirección y un botón para abrir Maps. Ver `local.properties.example`.
 
+## Versionado y release
+
+- **Fuente única de versión:** `version.properties` (`VERSION_MAJOR`, `VERSION_MINOR`, `VERSION_PATCH`, `VERSION_BUILD`).
+- **Formato `versionName`:** SemVer `MAJOR.MINOR.PATCH` (actual `1.0.0`), derivado de commits convencionales (`fix:` → patch, `feat:` → minor, `BREAKING CHANGE` / `!:` → major).
+- **Fórmula `versionCode`:** `MAJOR * 1_000_000 + MINOR * 10_000 + PATCH * 100 + build` (monótona y determinística; `1.0.0` build `0` → `1000000`).
+- **Firma release:** lee `keystore.properties` (ignorado en git; ver `keystore.properties.example`) o las variables `KEYSTORE_FILE`, `KEYSTORE_STORE_PASSWORD`, `KEYSTORE_KEY_ALIAS` y `KEYSTORE_KEY_PASSWORD`. Si no están configuradas, `:app:bundleProdRelease` genera el AAB sin firmar sin fallar.
+- **Variante de QA:** `prodReleaseQa` (`./gradlew :app:assembleProdReleaseQa`) usa R8 completo firmado con la debug key y `applicationIdSuffix = ".qa"` para probar en emulador junto a `prodDebug`.
+
 ## Cómo correr tests
 
 ```bash
