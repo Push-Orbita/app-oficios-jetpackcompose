@@ -13,6 +13,7 @@ android {
 
     defaultConfig {
         minSdk = 27
+        consumerProguardFiles("proguard-rules.pro")
     }
 
     testOptions {
