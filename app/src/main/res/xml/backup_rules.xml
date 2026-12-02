@@ -10,4 +10,6 @@
 <full-backup-content>
     <exclude domain="sharedpref" path="oficios_session_encrypted.xml" />
     <exclude domain="sharedpref" path="oficios_registration_draft_encrypted.xml" />
+    <exclude domain="file" path="datastore/register_trade_draft.preferences_pb" />
+    <exclude domain="database" path="template_jetcom.db" />
 </full-backup-content>

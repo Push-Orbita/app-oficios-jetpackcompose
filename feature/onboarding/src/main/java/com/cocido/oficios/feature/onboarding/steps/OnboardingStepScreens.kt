@@ -81,6 +81,7 @@ import com.cocido.oficios.core.ui.schedule.WeeklyScheduleRangeUi
 import com.cocido.oficios.domain.model.WeeklyAvailability
 import com.cocido.oficios.core.ui.crop.ImageCropMode
 import com.cocido.oficios.core.ui.picker.rememberImageSourcePicker
+import com.cocido.oficios.core.ui.security.SecureScreenEffect
 import com.cocido.oficios.core.ui.map.OficiosAddressLocationPicker
 import com.cocido.oficios.core.ui.map.OficiosLocationPicker
 import com.cocido.oficios.feature.onboarding.R
@@ -404,6 +405,7 @@ fun ProviderDniStepScreen(
     onSubmit: () -> Unit,
     onPickError: (String) -> Unit = {},
 ) {
+    SecureScreenEffect()
     val pickerTitle = stringResource(R.string.onboarding_image_picker_title)
     val cameraLabel = stringResource(R.string.onboarding_image_picker_camera)
     val galleryLabel = stringResource(R.string.onboarding_image_picker_gallery)
@@ -515,6 +517,7 @@ fun ProviderSelfieStepScreen(
     onSubmit: () -> Unit,
     onPickError: (String) -> Unit = {},
 ) {
+    SecureScreenEffect()
     val pickerTitle = stringResource(R.string.onboarding_image_picker_title)
     val cameraLabel = stringResource(R.string.onboarding_image_picker_camera)
     val galleryLabel = stringResource(R.string.onboarding_image_picker_gallery)
@@ -1113,6 +1116,7 @@ fun ProviderIdentityStepScreen(
     onSubmit: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    SecureScreenEffect()
     val pickerTitle = stringResource(R.string.onboarding_image_picker_title)
     val cameraLabel = stringResource(R.string.onboarding_image_picker_camera)
     val galleryLabel = stringResource(R.string.onboarding_image_picker_gallery)
