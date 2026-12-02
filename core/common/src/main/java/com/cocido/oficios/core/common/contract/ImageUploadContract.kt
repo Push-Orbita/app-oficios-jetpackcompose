@@ -18,13 +18,13 @@ object ImageUploadContract {
     const val TARGET_MAX_BYTES = 900L * 1024L
     const val PDF_MAX_BYTES = 1L * 1024L * 1024L
     const val PAYLOAD_TOO_LARGE_MESSAGE =
-        "El archivo es demasiado pesado. Pruebe con uno más liviano."
+        "El archivo es demasiado pesado. Probá con uno más liviano."
     const val PDF_TOO_LARGE_MESSAGE =
-        "El PDF supera 1 MB. Pruebe con un archivo más liviano."
+        "El PDF supera 1 MB. Probá con un archivo más liviano."
     const val CERTIFICATE_FORMATS_HINT =
         "Imágenes JPG, PNG o WEBP (menos de 900 KB). PDF hasta 1 MB."
     const val IMAGE_READ_FAILED_MESSAGE =
-        "No se pudo leer la imagen. Pruebe con otra."
+        "No se pudo leer la imagen. Probá con otra."
 
     fun jpegQualityLadder(): List<Int> = listOf(JPEG_QUALITY, 70, 60, 50, MIN_JPEG_QUALITY)
 
@@ -149,7 +149,7 @@ object ImageUploadContract {
 
     fun requireAcceptedMime(file: File, declaredMime: String? = null): String {
         if (!file.exists() || file.length() == 0L) {
-            throw ClientValidationException("La foto seleccionada no está disponible. Vuelva a elegirla.")
+            throw ClientValidationException("La foto seleccionada no está disponible. Volvé a elegirla.")
         }
         return detectMime(file, declaredMime)
             ?: throw ClientValidationException(

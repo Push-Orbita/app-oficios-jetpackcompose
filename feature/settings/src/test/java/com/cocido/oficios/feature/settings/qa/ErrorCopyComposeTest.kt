@@ -62,7 +62,7 @@ class ErrorCopyComposeTest {
                 )
             }
         }
-        assertErrorCopy("No pudimos cargar sus datos personales")
+        assertErrorCopy("No pudimos cargar tus datos personales")
     }
 
     @Test
@@ -92,7 +92,7 @@ class ErrorCopyComposeTest {
                 )
             }
         }
-        assertErrorCopy("No pudimos cargar su perfil profesional")
+        assertErrorCopy("No pudimos cargar tu perfil profesional")
     }
 
     @Test
@@ -120,7 +120,7 @@ class ErrorCopyComposeTest {
                 )
             }
         }
-        assertErrorCopy("No pudimos cargar sus servicios")
+        assertErrorCopy("No pudimos cargar tus servicios")
     }
 
     @Test
@@ -154,7 +154,7 @@ class ErrorCopyComposeTest {
                 )
             }
         }
-        assertErrorCopy("No pudimos cargar su local comercial")
+        assertErrorCopy("No pudimos cargar tu local comercial")
     }
 
     @Test

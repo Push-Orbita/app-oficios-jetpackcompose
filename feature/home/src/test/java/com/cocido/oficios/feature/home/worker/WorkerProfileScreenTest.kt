@@ -110,7 +110,7 @@ class WorkerProfileScreenTest {
         composeRule.onNodeWithText("Calificar").assertDoesNotExist()
         composeRule.onNodeWithContentDescription("Guardar en favoritos").assertDoesNotExist()
         composeRule.onNodeWithContentDescription("Sacar de favoritos").assertDoesNotExist()
-        composeRule.onNodeWithText("Denunciar perfil").assertExists()
+        composeRule.onNodeWithText("Denunciar perfil").assertDoesNotExist()
     }
 
     @Test

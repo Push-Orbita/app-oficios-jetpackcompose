@@ -38,7 +38,7 @@ class ErrorCopyComposeTest {
                 )
             }
         }
-        assertErrorCopy("No pudimos cargar su perfil")
+        assertErrorCopy("No pudimos cargar tu perfil")
     }
 
     @Test
@@ -54,7 +54,7 @@ class ErrorCopyComposeTest {
                 )
             }
         }
-        assertErrorCopy("No pudimos cargar su perfil profesional")
+        assertErrorCopy("No pudimos cargar tu perfil profesional")
     }
 
     @Test
@@ -69,7 +69,7 @@ class ErrorCopyComposeTest {
                 )
             }
         }
-        assertErrorCopy("No pudimos cargar el estado de su perfil")
+        assertErrorCopy("No pudimos cargar el estado de tu perfil")
     }
 
     @Test
@@ -85,7 +85,7 @@ class ErrorCopyComposeTest {
                 )
             }
         }
-        assertErrorCopy("No pudimos cargar el estado de su perfil")
+        assertErrorCopy("No pudimos cargar el estado de tu perfil")
     }
 
     @Test
