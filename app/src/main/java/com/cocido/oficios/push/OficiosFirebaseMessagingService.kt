@@ -131,7 +131,6 @@ class OficiosFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     private fun ensureChannel(channelId: String, name: String) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val importance = when (channelId) {
             CHANNEL_TRACKING, CHANNEL_KYC -> NotificationManager.IMPORTANCE_HIGH

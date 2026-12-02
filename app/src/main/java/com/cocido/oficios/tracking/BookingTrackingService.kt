@@ -65,7 +65,7 @@ class BookingTrackingService : Service() {
     }
 
     private fun startTracking(bookingId: Long) {
-        startAsForeground(buildNotification("Compartiendo su ubicación durante el recorrido"))
+        startAsForeground(buildNotification("Compartiendo tu ubicación durante el recorrido"))
         if (activeBookingId == bookingId && trackingJob?.isActive == true) return
         activeBookingId = bookingId
         trackingJob?.cancel()
@@ -139,7 +139,6 @@ class BookingTrackingService : Service() {
     }
 
     private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val channel = NotificationChannel(
             CHANNEL_ID,
             "Ubicación durante servicios",

@@ -147,7 +147,6 @@ private fun isVisuallyBlank(bitmap: Bitmap): Boolean {
 
 @RequiresApi(28)
 private fun decodeWithImageDecoder(context: Context, uri: Uri, maxEdge: Int): Bitmap? {
-    if (Build.VERSION.SDK_INT < 28) return null
     return runCatching {
         val source = ImageDecoder.createSource(context.contentResolver, uri)
         decodeImageDecoderSource(source, maxEdge)
@@ -156,7 +155,6 @@ private fun decodeWithImageDecoder(context: Context, uri: Uri, maxEdge: Int): Bi
 
 @RequiresApi(28)
 private fun decodeFileWithImageDecoder(file: File, maxEdge: Int): Bitmap? {
-    if (Build.VERSION.SDK_INT < 28) return null
     return runCatching {
         decodeImageDecoderSource(ImageDecoder.createSource(file), maxEdge)
     }.getOrNull()

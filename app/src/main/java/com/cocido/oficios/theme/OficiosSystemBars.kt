@@ -1,10 +1,11 @@
 package com.cocido.oficios.theme
 
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.core.graphics.drawable.toDrawable
+import androidx.core.graphics.toColorInt
 import androidx.core.view.WindowCompat
 import com.cocido.oficios.core.datastore.ThemeModePreferences
 import com.cocido.oficios.domain.model.ThemeMode
@@ -34,7 +35,7 @@ object OficiosSystemBars {
             isAppearanceLightNavigationBars = !dark
         }
         activity.window.setBackgroundDrawable(
-            ColorDrawable(Color.parseColor(if (dark) DarkBackground else LightBackground)),
+            (if (dark) DarkBackground else LightBackground).toColorInt().toDrawable(),
         )
     }
 }
