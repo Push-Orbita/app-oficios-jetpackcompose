@@ -2,6 +2,7 @@ package com.cocido.oficios.domain.model
 
 import kotlinx.serialization.Serializable
 
+@Serializable
 enum class AttentionModality {
     DOMICILIO,
     LOCAL,

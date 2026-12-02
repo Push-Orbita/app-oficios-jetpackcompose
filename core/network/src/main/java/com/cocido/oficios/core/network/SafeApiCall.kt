@@ -10,7 +10,7 @@ suspend fun <T> safeApiCall(block: suspend () -> T): AppResult<T> = try {
 } catch (cancellation: CancellationException) {
     throw cancellation
 } catch (throwable: Throwable) {
-    if (throwable is SerializationException) {
+    if (throwable is SerializationException && BuildConfig.DEBUG) {
         Log.e("OficiosApi", "No se pudo interpretar la respuesta", throwable)
     }
     AppResult.Error(throwable.toNetworkAppError())
