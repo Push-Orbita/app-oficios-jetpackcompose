@@ -1,7 +1,6 @@
 package com.cocido.oficios.core.network.di
 
 import com.cocido.oficios.core.network.BuildConfig
-import com.cocido.oficios.core.network.api.DemoApiService
 import com.cocido.oficios.core.network.api.account.AccountApi
 import com.cocido.oficios.core.network.api.account.WorkGalleryApi
 import com.cocido.oficios.core.network.api.agenda.AgendaApi
@@ -82,31 +81,6 @@ object NetworkModule {
         return Retrofit.Builder()
             .baseUrl(BuildConfig.BASE_URL)
             .client(okHttpClient)
-            .addConverterFactory(UnitResponseConverterFactory)
-            .addConverterFactory(JsonElementLenientConverterFactory)
-            .addConverterFactory(json.asConverterFactory(contentType))
-            .build()
-    }
-
-    @Provides
-    @Singleton
-    @DemoRetrofit
-    fun provideDemoRetrofit(json: Json): Retrofit {
-        val contentType = "application/json".toMediaType()
-        val demoClient = OkHttpClient.Builder()
-            .connectTimeout(CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            .readTimeout(READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            .writeTimeout(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            .apply {
-                if (BuildConfig.DEBUG) {
-                    addInterceptor(SanitizedLoggingInterceptor())
-                }
-            }
-            .build()
-
-        return Retrofit.Builder()
-            .baseUrl(BuildConfig.DEMO_BASE_URL)
-            .client(demoClient)
             .addConverterFactory(UnitResponseConverterFactory)
             .addConverterFactory(JsonElementLenientConverterFactory)
             .addConverterFactory(json.asConverterFactory(contentType))
@@ -211,11 +185,5 @@ object NetworkModule {
     @Singleton
     fun provideReportsApi(@ApiRetrofit retrofit: Retrofit): ReportsApi {
         return retrofit.create(ReportsApi::class.java)
-    }
-
-    @Provides
-    @Singleton
-    fun provideDemoApiService(@DemoRetrofit retrofit: Retrofit): DemoApiService {
-        return retrofit.create(DemoApiService::class.java)
     }
 }

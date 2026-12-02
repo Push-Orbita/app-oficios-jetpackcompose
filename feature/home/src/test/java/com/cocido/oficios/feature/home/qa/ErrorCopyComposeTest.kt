@@ -241,7 +241,7 @@ class ErrorCopyComposeTest {
                 )
             }
         }
-        assertErrorCopy("No pudimos cargar su agenda", homeTitleMustBeAbsent = true)
+        assertErrorCopy("No pudimos cargar tu agenda", homeTitleMustBeAbsent = true)
     }
 
     @Test

@@ -133,6 +133,10 @@ android {
         buildConfigField("boolean", "REGISTRATION_WIZARD_V2", "true")
     }
 
+    androidResources {
+        localeFilters += listOf("es")
+    }
+
     signingConfigs {
         if (releaseSigningInputs != null) {
             create("release") {
